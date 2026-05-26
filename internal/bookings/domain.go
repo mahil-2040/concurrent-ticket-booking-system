@@ -1,6 +1,9 @@
 package bookings
 
-import "errors"
+import (
+	"errors"
+	"time"
+)
 
 var (
 	ErrSeatAlreadyBooked = errors.New("Seat is already taken")
@@ -12,6 +15,7 @@ type Booking struct {
 	SeatID  string
 	UserID  string
 	Status  string
+	ExpiresAt time.Time
 }
 
 type BookingStore interface {
